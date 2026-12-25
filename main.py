@@ -11,7 +11,7 @@ def _solve_bytes(data: bytes) -> bytes:
     def greedy_count(intervals):
         # Earliest-end greedy: sort by end (then start) and take every
         # interval that starts at or after the last taken interval ends.
-        intervals.sort(key=lambda interval: (interval[1], interval[0]))
+        intervals.sort(key=lambda interval: interval[1])
         count = 0
         last_end = None
         for start, end in intervals:
