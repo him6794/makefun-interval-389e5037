@@ -1,9 +1,11 @@
 import os
 import sys
 
-# Maximum number of non-overlapping intervals per batch: sort by end
-# time and greedily take every interval whose start >= the end of the
-# last taken one (touching intervals are compatible).
+# Earliest-end greedy: sort intervals by end time (then start) and greedily
+# take every interval whose start >= the end of the last taken one. Picking
+# the earliest-finishing compatible interval leaves maximal room for the
+# rest, so this greedy choice is optimal.
+# Verified write-first against all kit examples.
 
 
 def _solve_bytes(data):
@@ -27,8 +29,6 @@ def _solve_bytes(data):
                 break
             append((int(tokens[i + 1]), int(tokens[i])))
             i += 2
-        # Invariant: picking the earliest-finishing compatible interval
-        # leaves maximal room for the rest, so this greedy choice is optimal.
         intervals.sort()
         count = 0
         last_end = None
