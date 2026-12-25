@@ -27,6 +27,8 @@ def _solve_bytes(data):
                 break
             append((int(tokens[i + 1]), int(tokens[i])))
             i += 2
+        # Invariant: picking the earliest-finishing compatible interval
+        # leaves maximal room for the rest, so this greedy choice is optimal.
         intervals.sort()
         count = 0
         last_end = None
