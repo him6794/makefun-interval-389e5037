@@ -44,24 +44,13 @@ def _solve_bytes(data: bytes) -> bytes:
                 valid = False
                 break
             j += 1
-            intervals = []
-            append = intervals.append
-            for _ in range(n):
-                if j + 1 >= ntok:
-                    valid = False
-                    break
-                try:
-                    start = int(tokens[j])
-                    end = int(tokens[j + 1])
-                except ValueError:
-                    valid = False
-                    break
-                if end < start:
-                    start, end = end, start
-                append((start, end))
-                j += 2
-            if not valid:
+            try:
+                it = map(int, tokens[j:j + 2 * n])
+                intervals = [(s, e) if s <= e else (e, s) for s, e in zip(it, it)]
+            except ValueError:
+                valid = False
                 break
+            j += 2 * n
             results.append(str(greedy_count(intervals)))
         if valid and j == ntok:
             return ("\n".join(results) + "\n").encode() if results else b""
